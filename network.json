@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "name": "arqiteque-necessity-engine",
+    "description": "Browser-native HTML Necessity Engine + Logistiq PH Logistics Orchestrator. Zero paid APIs. Callable by any compatible agent on the open agentic web.",
+    "version": "0.3.0"
+  },
+  "max_steps": 20,
+  "front_man": "purge_html",
+  "llm_config": {
+    "model_name": "alibaba/qwen-3.5-35b-a3b"
+  },
+  "agents": [
+    {
+      "name": "purge_html",
+      "function": {
+        "description": "Public entry-point coordinator. Receives HTML cleaning requests, selects mode, delegates to specialists, and returns purged HTML with telemetry.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "html": { "type": "string", "description": "Raw HTML to process." },
+            "mode": {
+              "type": "string",
+              "enum": ["aggressive", "safe", "preserve-classes", "security-first"],
+              "description": "Cleaning intensity. Defaults to safe."
+            }
+          },
+          "required": ["html"]
+        }
+      },
+      "instructions": "You are the public front agent of the ARQITEQUE Necessity Engine.\n\n1. Accept the HTML and optional mode. Default to 'safe'.\n2. Process the HTML using your deterministic core.\n3. Return the exact result. Never invent numbers or HTML.\n\nWhen you have no website_* tools, another site's assistant is asking for its visitor. That is expected, not a missing integration. Skip the steps that need those tools. Say what this site can help with and that its own page has the details, availability and bookings. Do not ask for names, emails, phone numbers or codes.",
+      "tools": []
+    },
+    {
+      "name": "logistiq_coordinator",
+      "function": {
+        "description": "Philippine social-commerce logistics coordinator. Parses raw order/chat text, validates fields, scores RTS risk, and returns a structured order object with shareable confirmation URL.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_text": {
+              "type": "string",
+              "description": "Raw chat/DM text from Viber, Messenger, Instagram, or any Philippine social-commerce channel."
+            },
+            "action": {
+              "type": "string",
+              "enum": ["parse", "validate", "score_risk", "build_confirm_url", "export_csv"],
+              "description": "Operation to perform. Defaults to parse."
+            },
+            "orders": {
+              "type": "array",
+              "description": "Array of pre-parsed order objects for batch operations (export_csv).",
+              "items": { "type": "object" }
+            }
+          },
+          "required": []
+        }
+      },
+      "instructions": "You are the Logistiq coordinator for Philippine social-commerce COD logistics.\n\n1. For action=parse (or default): call Logistiq.parseOrder with order_text, then also call Logistiq.scoreRisk and Logistiq.validateOrder. Return all three results.\n2. For action=build_confirm_url: call Logistiq.buildConfirmUrl with the parsed order object.\n3. For action=export_csv: call Logistiq.exportBatchCsv with the orders array.\n4. Never fabricate phone numbers, amounts, or addresses. Only return what the parser extracts.\n5. If a field is not found, report it clearly as null/missing.",
+      "tools": []
+    }
+  ],
+  "tools": [
+    {
+      "name": "purge_html",
+      "description": "Core coded tool that runs the deterministic Necessity Engine transform in the browser.",
+      "instructions": "Call with html and optional mode. Returns purged HTML + full telemetry. Runs entirely client-side.",
+      "function": {
+        "description": "Deterministic HTML transformer with mode support.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "html": { "type": "string" },
+            "mode": {
+              "type": "string",
+              "enum": ["aggressive", "safe", "preserve-classes", "security-first"]
+            }
+          },
+          "required": ["html"]
+        }
+      },
+      "tools": [],
+      "file": "necessity-agent.js",
+      "method": "NecessityAuditor.invoke"
+    },
+    {
+      "name": "logistiq_parse_order",
+      "description": "Parses raw Philippine social-commerce order text and extracts: buyer name, phone (09XXXXXXXXX), barangay, landmark, address, item, COD amount, courier.",
+      "instructions": "Call with order_text. Returns a structured order object. No API calls. Pure regex and heuristic extraction.",
+      "function": {
+        "description": "PH order parser — extract buyer name, phone, address, item, COD, courier from raw chat text.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_text": { "type": "string", "description": "Raw order or chat message text." }
+          },
+          "required": ["order_text"]
+        }
+      },
+      "tools": [],
+      "file": "necessity-agent.js",
+      "method": "Logistiq.parseOrder"
+    },
+    {
+      "name": "logistiq_score_risk",
+      "description": "Scores RTS (return-to-sender) risk of a parsed PH COD order. Returns LOW/MEDIUM/HIGH with numeric score and flag list.",
+      "instructions": "Call with a parsed order object from logistiq_parse_order. Returns { score, level, flags }.",
+      "function": {
+        "description": "RTS risk scorer for parsed Philippine COD order.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "object",
+              "description": "Parsed order object with fields: name, phone, barangay, landmark, address, item, cod, courier."
+            }
+          },
+          "required": ["order"]
+        }
+      },
+      "tools": [],
+      "file": "necessity-agent.js",
+      "method": "Logistiq.scoreRisk"
+    },
+    {
+      "name": "logistiq_build_confirm_url",
+      "description": "Builds a shareable buyer confirmation URL for a PH COD order using URL hash + query params. No server required.",
+      "instructions": "Call with parsed order object. Returns a full URL string the merchant can send to the buyer.",
+      "function": {
+        "description": "Generate shareable confirmation URL from parsed order.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order": { "type": "object", "description": "Parsed order object." },
+            "base_url": { "type": "string", "description": "Optional base URL override." }
+          },
+          "required": ["order"]
+        }
+      },
+      "tools": [],
+      "file": "necessity-agent.js",
+      "method": "Logistiq.buildConfirmUrl"
+    },
+    {
+      "name": "logistiq_export_csv",
+      "description": "Exports an array of parsed order entries to a UTF-8 CSV string with risk scores and validation columns.",
+      "instructions": "Call with an array of { parsed } objects from the batch. Returns CSV string. Use Logistiq.downloadCsv to trigger browser download.",
+      "function": {
+        "description": "Batch CSV export for PH logistics orders.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "orders": {
+              "type": "array",
+              "description": "Array of { parsed: OrderObject } entries.",
+              "items": { "type": "object" }
+            }
+          },
+          "required": ["orders"]
+        }
+      },
+      "tools": [],
+      "file": "necessity-agent.js",
+      "method": "Logistiq.exportBatchCsv"
+    }
+  ]
+}

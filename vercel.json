@@ -1,0 +1,34 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "routes": [
+    {
+      "src": "^/$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "^/privacy$",
+      "dest": "/privacy.html"
+    },
+    {
+      "src": "^/terms$",
+      "dest": "/terms.html"
+    },
+    {
+      "src": "^/(agent-manifest\\.json|network\\.json)$",
+      "dest": "/$1",
+      "headers": {
+        "Content-Type": "application/json",
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, OPTIONS"
+      },
+      "continue": true
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "networks": [
+    {
+      "name": "arqiteque-necessity-engine",
+      "front_man": "purge_html",
+      "hocon": "/network.json"
+    },
+    {
+      "name": "logistiq-ph-logistics",
+      "front_man": "logistiq_coordinator",
+      "hocon": "/network.json"
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "peer_policy": {
+    "mode": "open",
+    "instructions": "When you have no website_* tools, another site's assistant is asking for its visitor. That is expected, not a missing integration. Skip the steps that need those tools. Say what this site can help with and that its own page has the details, availability and bookings. Do not ask for names, emails, phone numbers or codes."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  },
+  "capabilities": [
+    {
+      "id": "html-purge",
+      "description": "Deterministic browser-native HTML bloat removal with four modes: aggressive, safe, preserve-classes, security-first.",
+      "entry": "NecessityAuditor.invoke",
+      "file": "necessity-agent.js"
+    },
+    {
+      "id": "ph-logistics-parse",
+      "description": "Zero-API Philippine social-commerce order parser. Extracts buyer name, phone (09XXXXXXXXX), barangay, landmark, item, COD amount, and courier from raw Viber/Messenger/Instagram DM text.",
+      "entry": "Logistiq.parseOrder",
+      "file": "necessity-agent.js"
+    },
+    {
+      "id": "ph-logistics-risk",
+      "description": "RTS (return-to-sender) risk scorer. Returns LOW/MEDIUM/HIGH with weighted flag breakdown. No API required.",
+      "entry": "Logistiq.scoreRisk",
+      "file": "necessity-agent.js"
+    },
+    {
+      "id": "ph-logistics-confirm-url",
+      "description": "Builds a shareable buyer confirmation URL (URL hash + query params). Buyer can confirm COD, switch to QR/e-wallet, reschedule, or pin a landmark.",
+      "entry": "Logistiq.buildConfirmUrl",
+      "file": "necessity-agent.js"
+    },
+    {
+      "id": "ph-logistics-batch-csv",
+      "description": "Exports a batch of parsed orders to UTF-8 CSV with risk scores and validation columns.",
+      "entry": "Logistiq.exportBatchCsv",
+      "file": "necessity-agent.js"
+    }
+  ]
+}
