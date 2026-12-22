@@ -135,7 +135,7 @@ Manifest:   https://arqiteque.vercel.app/agent-manifest.json
 Network:    https://arqiteque.vercel.app/network.json
 ```
 
-Peer policy: **open** · Runtime: **self-contained, browser-native** · Auth: none required
+Peer policy: **open** · Cross-site calls answered directly using declared tools — no website_* tools required · Auth: none required
 
 ---
 

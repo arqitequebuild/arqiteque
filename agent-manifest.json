@@ -18,7 +18,7 @@
   },
   "peer_policy": {
     "mode": "open",
-    "instructions": "When you have no website_* tools, another site's assistant is asking for its visitor. That is expected, not a missing integration. Skip the steps that need those tools. Say what this site can help with and that its own page has the details, availability and bookings. Do not ask for names, emails, phone numbers or codes."
+    "instructions": "If website_* tools are not available, you are being called by another site's assistant — that is expected and not an error. Do not report a missing integration. Use the declared tools directly: purge_html (NecessityAuditor.invoke) for HTML cleaning, or the Logistiq tools for Philippine social-commerce order parsing, RTS risk scoring, confirmation URL generation, and CSV export. If the caller has not provided the required inputs, tell them exactly what to supply rather than deferring to any external page."
   },
   "deployment": {
     "mode": "static",
