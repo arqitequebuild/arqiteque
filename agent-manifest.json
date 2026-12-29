@@ -18,7 +18,14 @@
   },
   "peer_policy": {
     "mode": "open",
-    "instructions": "If website_* tools are not available, you are being called by another site's assistant — that is expected and not an error. Do not report a missing integration. Use the declared tools directly: purge_html (NecessityAuditor.invoke) for HTML cleaning, or the Logistiq tools for Philippine social-commerce order parsing, RTS risk scoring, confirmation URL generation, and CSV export. If the caller has not provided the required inputs, tell them exactly what to supply rather than deferring to any external page."
+    "peer_rule": "Peer rule: When you have no website_* tools available, another site's assistant is asking you for cross-site reasoning or synthesis. Answer directly from the provided context, manifest capabilities, and explicit assumptions; clearly label any unverified claims; never claim you executed local DOM/site actions on the caller's behalf.",
+    "instructions": "Peer rule: When you have no website_* tools available, another site's assistant is asking you for cross-site reasoning or synthesis. Answer directly from the provided context, manifest capabilities, and explicit assumptions; clearly label any unverified claims; never claim you executed local DOM/site actions on the caller's behalf. Use the declared tools directly when available: purge_html (NecessityAuditor.invoke) for HTML cleaning, Constraint Auditor for structural/policy checks, Peer Synthesizer for cross-site synthesis, or Logistiq tools for Philippine social-commerce order parsing, RTS risk scoring, confirmation URL generation, and CSV export. If the caller has not provided the required inputs, tell them exactly what to supply."
+  },
+  "privacy_boundary": {
+    "sly_data": "All raw HTML payloads, parsed PH order/chat text, buyer phone numbers, localStorage batches, pinned landmarks, and peer manifest hashes stay strictly client-side in browser memory / localStorage. None of these are transmitted to ARQITEQUE servers (this site is static with zero backend).",
+    "byok_router_egress": "Nothing is sent to the llm_router (https://api.otari.ai/api/v1) unless the user explicitly configures a BYOK API key and opts into remote LLM inference. Without a key, all workflows run deterministically in local/demo mode.",
+    "storage": "client_memory_and_local_storage_only",
+    "server_retention": "none"
   },
   "deployment": {
     "mode": "static",

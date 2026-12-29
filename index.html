@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 
   <style>
     :root {
@@ -677,6 +678,7 @@
 
     <div class="nav-links">
       <a href="#network">Network</a>
+      <a href="#federation">Federation</a>
       <a href="#logistiq">Logistiq</a>
       <a href="#manifesto">Manifesto</a>
       <a href="#artifacts">Artifacts</a>
@@ -728,26 +730,26 @@
     <!-- 01. AGENT NETWORK -->
     <section id="network" class="network-section" style="margin-bottom: 100px;">
       <div class="section-tag">Agent Network</div>
-      <h2 class="section-title">Three agents. One purpose.</h2>
-      <p style="color: var(--muted); max-width: 640px; margin-bottom: 40px; line-height: 1.6;">
-        A focused multi-agent system designed to be discovered and called by other sites on the open agentic web.
+      <h2 class="section-title">Distinct agents. Zero overlap.</h2>
+      <p style="color: var(--muted); max-width: 720px; margin-bottom: 40px; line-height: 1.6;">
+        A multi-agent system built for the open agentic web with strict JSON Schema inputs, finite execution limits (<code style="color:#a5b4fc;">max_steps: 20</code>), and an explicit §3.2 Peer Rule. Companion coordinator <code style="color:#a5b4fc;">logistiq_coordinator</code> handles PH social-commerce COD parsing.
       </p>
       
       <div class="grid-cards">
         <div class="card">
           <div class="agent-role" style="font-family: monospace; color: var(--cyan); margin-bottom: 8px;">front_man</div>
-          <h3 class="card-title">necessity_coordinator</h3>
-          <p class="card-desc">Public entry point. Understands intent, selects cleaning mode, delegates to specialists, and returns structured results.</p>
+          <h3 class="card-title">purge_html</h3>
+          <p class="card-desc">Public front orchestrator. Normalizes mode, enforces the §3.2 Peer Rule when no <code style="color:#a5b4fc;">website_*</code> tools exist, and delegates to specialists.</p>
         </div>
         <div class="card">
           <div class="agent-role" style="font-family: monospace; color: var(--cyan); margin-bottom: 8px;">specialist</div>
-          <h3 class="card-title">purge_specialist</h3>
-          <p class="card-desc">Runs the deterministic transform. Supports aggressive, safe, preserve-classes, and security-first modes.</p>
+          <h3 class="card-title">constraint_auditor</h3>
+          <p class="card-desc">Evaluates markup for bloat, scripts, inline handlers, legacy attributes, and missing constraints without mutating caller DOM.</p>
         </div>
         <div class="card">
-          <div class="agent-role" style="font-family: monospace; color: var(--cyan); margin-bottom: 8px;">reporter</div>
-          <h3 class="card-title">telemetry_reporter</h3>
-          <p class="card-desc">Turns raw metrics into a concise, factual summary of what was removed and the measured impact.</p>
+          <div class="agent-role" style="font-family: monospace; color: var(--cyan); margin-bottom: 8px;">synthesizer</div>
+          <h3 class="card-title">peer_synthesizer</h3>
+          <p class="card-desc">Produces cross-site reasoning, capability diffs, explicit assumptions, and verifiable execution receipts with labeled unverified claims.</p>
         </div>
       </div>
     </section>
@@ -762,18 +764,146 @@
 
       <div style="background: #04050d; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a5b4fc; overflow-x: auto; line-height: 1.6;">
 <span style="color: #94a3b8;">// Network URL</span><br>
-https://arqiteque.vercel.app/arqiteque-necessity-engine<br><br>
+https://arqiteque.vercel.app/network.json<br><br>
 <span style="color: #94a3b8;">// Manifest</span><br>
 https://arqiteque.vercel.app/agent-manifest.json<br><br>
 <span style="color: #94a3b8;">// Example invocation (conceptual)</span><br>
 {<br>
 &nbsp;&nbsp;"html": "&lt;div class='bloated'&gt;...&lt;/div&gt;",<br>
-&nbsp;&nbsp;"mode": "safe"&nbsp;&nbsp;<span style="color: #94a3b8;">// aggressive | safe | preserve-classes | security-first</span><br>
+&nbsp;&nbsp;"mode": "safe",&nbsp;&nbsp;<span style="color: #94a3b8;">// aggressive | safe | preserve-classes | security-first</span><br>
+&nbsp;&nbsp;"peer_mode": false&nbsp;&nbsp;<span style="color: #94a3b8;">// true when caller has no website_* tools</span><br>
 }
       </div>
       <p style="color: var(--muted); font-size: 14px; margin-top: 20px; line-height: 1.5;">
-        Front agent: <code style="color:#a5b4fc;">necessity_coordinator</code> · Peer policy: open · Runtime: self-contained, browser-native
+        Front agent: <code style="color:#a5b4fc;">purge_html</code> · Peer policy: open (§3.2 Peer Rule enforced) · Runtime: self-contained, browser-native
       </p>
+    </section>
+
+    <!-- 03. BROWSER-NATIVE FEDERATION LAYER -->
+    <section id="federation" class="fed-section">
+      <div class="section-tag">Browser-Native Federation Layer</div>
+      <h2 class="section-title">Handshake. Audit. Verify.</h2>
+      <p style="color: var(--muted); max-width: 760px; line-height: 1.6; font-size: 15px;">
+        Inspect any peer site's <code style="color:#a5b4fc;">agent-manifest.json</code> directly from your browser, verify its SHA-256 fingerprint, run the multi-agent pipeline with optional <strong style="color:#e2e8f0;">Peer Mode (No Local <code>website_*</code> Tools)</strong>, and export a verifiable execution receipt — zero server proxy, deterministic local mode when no BYOK key is configured.
+      </p>
+
+      <div class="fed-grid">
+        <!-- Feature 1: Federated Peer Handshake & Capability Diff -->
+        <div class="fed-panel">
+          <div class="fed-panel-head">
+            <div>
+              <h3 class="fed-panel-title">1. Federated Peer Handshake &amp; Capability Diff</h3>
+              <p class="fed-panel-sub">Fetch any peer manifest directly in-browser, compute SHA-256 fingerprint, and compare tools, execution limits, and model hints against Arqiteque.</p>
+            </div>
+            <span id="fed-hs-badge" class="fed-pill">Idle</span>
+          </div>
+
+          <div class="fed-input-row">
+            <input
+              id="fed-peer-url"
+              class="fed-input"
+              type="text"
+              placeholder="https://example.com/agent-manifest.json"
+              aria-label="Peer agentic site URL"
+              value="self"
+            >
+            <button type="button" class="fed-btn" onclick="fedRunHandshake()">Handshake</button>
+          </div>
+
+          <div class="fed-presets">
+            <button type="button" class="fed-chip" onclick="fedSelectPreset('self')">Preset: Local Self-Test Peer</button>
+            <button type="button" class="fed-chip" onclick="fedSelectPreset('demo-peer-restricted')">Preset: Simulated Restricted Peer</button>
+            <button type="button" class="fed-chip" onclick="fedSelectPreset('https://arqiteque.vercel.app/agent-manifest.json')">Preset: Live Arqiteque URL</button>
+          </div>
+
+          <div id="fed-hs-output" class="fed-output-box">
+            Click <strong>Handshake</strong> or pick a preset to compute a client-side SHA-256 manifest fingerprint and inspect capability diffs.
+          </div>
+        </div>
+
+        <!-- Feature 2: Live Multi-Agent Workflow + Peer Mode Toggle -->
+        <div class="fed-panel">
+          <div class="fed-panel-head">
+            <div>
+              <h3 class="fed-panel-title">2. Multi-Agent Workflow</h3>
+              <p class="fed-panel-sub">Runs the live HTML payload from the sandbox below through <code style="color:#a5b4fc;">purge_html → constraint_auditor → peer_synthesizer</code>.</p>
+            </div>
+            <span class="fed-pill warn" title="No BYOK LLM API key configured">Local / Deterministic</span>
+          </div>
+
+          <div class="fed-toggle-row">
+            <label class="fed-toggle-label" for="fed-peer-mode-toggle">
+              <input id="fed-peer-mode-toggle" type="checkbox">
+              <span>Peer Mode (No Local <code>website_*</code> Tools)</span>
+            </label>
+            <button type="button" class="fed-btn" onclick="fedRunPipeline()">Run Pipeline</button>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label for="fed-mode-select" style="font-size:12px; color:var(--muted); font-family:'JetBrains Mono', monospace;">mode:</label>
+            <select id="fed-mode-select" class="fed-input" style="max-width:210px; padding:7px 10px;" aria-label="Cleaning and audit mode">
+              <option value="safe" selected>safe</option>
+              <option value="aggressive">aggressive</option>
+              <option value="preserve-classes">preserve-classes</option>
+              <option value="security-first">security-first</option>
+            </select>
+            <span style="font-size:12px; color:#64748b;">Uses HTML in <a href="#engine" style="color:var(--cyan); text-decoration:none;">#engine sandbox</a></span>
+          </div>
+
+          <div id="fed-steps" class="fed-steps">
+            <div class="fed-output-box" style="color:#64748b;">
+              Toggle <strong>Peer Mode</strong> and click <strong>Run Pipeline</strong> to watch the §3.2 Peer Rule trigger cleanly without crashing.
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 3: Verifiable Execution Receipt Export -->
+        <div class="fed-panel fed-panel-full">
+          <div class="fed-panel-head">
+            <div>
+              <h3 class="fed-panel-title">3. Verifiable Execution Receipt Export</h3>
+              <p class="fed-panel-sub">Compact audit artifact with timestamp, SHA-256 manifest hash, agents invoked, tool calls (or peer-mode fallback), execution limits, and privacy boundary summary.</p>
+            </div>
+            <div class="fed-receipt-tabs">
+              <button type="button" id="fed-tab-json" class="fed-chip" style="border-color:rgba(99,102,241,0.55); color:#fff;" onclick="fedSetReceiptFormat('json')">JSON</button>
+              <button type="button" id="fed-tab-md" class="fed-chip" onclick="fedSetReceiptFormat('md')">Markdown</button>
+              <button type="button" id="fed-copy-receipt" class="fed-btn secondary" onclick="fedCopyReceipt()" disabled>Copy</button>
+              <button type="button" id="fed-dl-receipt" class="fed-btn emerald" onclick="fedDownloadReceipt()" disabled>Download</button>
+            </div>
+          </div>
+          <pre id="fed-receipt-pre" class="fed-receipt-pre">Run the multi-agent workflow above to generate a downloadable JSON and Markdown execution receipt.</pre>
+        </div>
+
+        <!-- sly_data / Privacy Boundary Summary -->
+        <div class="fed-panel fed-panel-full">
+          <div class="fed-panel-head">
+            <div>
+              <h3 class="fed-panel-title">Privacy &amp; Consent Boundary (<code>sly_data</code>)</h3>
+              <p class="fed-panel-sub">Explicit separation between browser-local data and optional BYOK LLM router egress.</p>
+            </div>
+            <span class="fed-pill ok">Server Retention: None</span>
+          </div>
+          <div class="fed-privacy-grid">
+            <div class="fed-privacy-card">
+              <h4>Strictly Client-Side (<code>sly_data</code>)</h4>
+              <ul>
+                <li>Raw HTML payloads and purged outputs</li>
+                <li>Parsed Logistiq order/chat text, buyer names, phone numbers, addresses</li>
+                <li><code>localStorage</code> order batches and pinned landmarks</li>
+                <li>Peer manifest responses and computed SHA-256 fingerprints</li>
+              </ul>
+            </div>
+            <div class="fed-privacy-card">
+              <h4>User-Configured BYOK Router Egress</h4>
+              <ul>
+                <li><strong>Default (no key):</strong> Zero outbound LLM requests — 100% deterministic local/demo execution</li>
+                <li><strong>With explicit BYOK key:</strong> Only prompt/context approved for the user's router (<code>https://api.otari.ai/api/v1</code>) leaves the browser</li>
+                <li>Peer manifests fetched directly by browser CORS policy — no server-side proxy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
     
     <!-- LOGISTIQ: Philippine Social-Commerce Logistics Orchestrator -->
@@ -1569,6 +1699,166 @@ https://arqiteque.vercel.app/agent-manifest.json<br><br>
       toast.classList.add('show');
       clearTimeout(_lqToastTimer);
       _lqToastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    /* ============================================================
+       BROWSER-NATIVE FEDERATION LAYER UI CONTROLLER
+       ============================================================ */
+    let fedLastHandshake = null;
+    let fedLastRun = null;
+    let fedReceiptFormat = 'json';
+
+    function fedSelectPreset(val) {
+      const input = document.getElementById('fed-peer-url');
+      if (input) input.value = val;
+      fedRunHandshake();
+    }
+
+    async function fedRunHandshake() {
+      const input = document.getElementById('fed-peer-url');
+      const out = document.getElementById('fed-hs-output');
+      const badge = document.getElementById('fed-hs-badge');
+      if (!input || !out || !badge || !window.ArqitequeFederation) return;
+
+      badge.className = 'fed-pill';
+      badge.textContent = 'Checking…';
+      out.textContent = 'Fetching manifest & computing client-side SHA-256 fingerprint…';
+
+      const res = await ArqitequeFederation.handshakePeer(input.value);
+      fedLastHandshake = res;
+
+      if (!res.ok) {
+        badge.className = 'fed-pill err';
+        badge.textContent = 'CORS / Offline';
+        out.innerHTML =
+          '<div class="fed-flag err"><strong>Handshake failed gracefully:</strong> ' + escHtml(res.error) + '</div>' +
+          (res.guidance ? '<p style="margin-top:10px; color:#94a3b8; font-size:12px;">' + escHtml(res.guidance) + '</p>' : '') +
+          '<div style="margin-top:10px; font-size:11px; color:#64748b;">Local SHA-256: ' + escHtml(res.local.manifestHash) + '</div>';
+        return;
+      }
+
+      const d = res.diff;
+      const hashStatus = d.hash_match ? 'Match (Identical)' : 'Different Peer Hash';
+      badge.className = d.flags.some(f => f.level === 'warn') ? 'fed-pill warn' : 'fed-pill ok';
+      badge.textContent = res.mode === 'self-test' ? 'Self-Test OK' : (res.mode === 'local-demo-fixture' ? 'Demo Peer Diff' : 'Verified');
+
+      const flagsHtml = d.flags.length
+        ? '<div class="fed-flag-list">' + d.flags.map(f =>
+            '<div class="fed-flag ' + (f.level === 'warn' ? 'warn' : '') + '">' + escHtml(f.label) + '</div>'
+          ).join('') + '</div>'
+        : '<div class="fed-flag" style="margin-top:10px;">Capabilities and limits match Arqiteque.</div>';
+
+      out.innerHTML =
+        '<div class="fed-diff-grid">' +
+          '<div class="fed-kv"><div class="fed-kv-label">Peer Target</div><div class="fed-kv-val">' + escHtml(res.peer.label) + '</div></div>' +
+          '<div class="fed-kv"><div class="fed-kv-label">Hash Status</div><div class="fed-kv-val">' + escHtml(hashStatus) + '</div></div>' +
+          '<div class="fed-kv"><div class="fed-kv-label">Local SHA-256</div><div class="fed-kv-val">' + escHtml(res.local.manifestHash.slice(0, 24)) + '…</div></div>' +
+          '<div class="fed-kv"><div class="fed-kv-label">Peer SHA-256</div><div class="fed-kv-val">' + escHtml(res.peer.manifestHash.slice(0, 24)) + '…</div></div>' +
+          '<div class="fed-kv"><div class="fed-kv-label">max_steps (local / peer)</div><div class="fed-kv-val">' + escHtml(String(d.local_max_steps ?? 'none')) + ' / ' + escHtml(String(d.peer_max_steps ?? 'undeclared')) + '</div></div>' +
+          '<div class="fed-kv"><div class="fed-kv-label">website_* tools</div><div class="fed-kv-val">local: ' + (d.local_website_tools ? 'yes' : 'none') + ' · peer: ' + (d.peer_website_tools ? 'yes' : 'none') + '</div></div>' +
+          '<div class="fed-kv"><div class="fed-kv-label">Local Model Hint</div><div class="fed-kv-val">' + escHtml(d.local_model) + '</div></div>' +
+          '<div class="fed-kv"><div class="fed-kv-label">Peer Model Hint</div><div class="fed-kv-val">' + escHtml(d.peer_model) + '</div></div>' +
+        '</div>' +
+        '<div style="font-size:11px; color:#94a3b8; margin-bottom:6px;">Shared tools: <span style="color:#34d399;">' + escHtml(d.shared_tools.join(', ') || 'none') + '</span>' +
+        (d.only_local_tools.length ? ' · Local-only: <span style="color:#a5b4fc;">' + escHtml(d.only_local_tools.join(', ')) + '</span>' : '') +
+        (d.only_peer_tools.length ? ' · Peer-only: <span style="color:#fbbf24;">' + escHtml(d.only_peer_tools.join(', ')) + '</span>' : '') +
+        '</div>' +
+        flagsHtml;
+    }
+
+    async function fedRunPipeline() {
+      const stepsEl = document.getElementById('fed-steps');
+      const peerToggle = document.getElementById('fed-peer-mode-toggle');
+      const modeSelect = document.getElementById('fed-mode-select');
+      const codeInput = document.getElementById('source-code');
+      if (!stepsEl || !window.ArqitequeFederation) return;
+
+      const peerMode = Boolean(peerToggle && peerToggle.checked);
+      const mode = modeSelect ? modeSelect.value : 'safe';
+      const html = codeInput ? codeInput.value : '';
+
+      const run = await ArqitequeFederation.runMultiAgentWorkflow({
+        html,
+        mode,
+        peerMode,
+        peerHandshake: fedLastHandshake
+      });
+      fedLastRun = run;
+
+      stepsEl.innerHTML = run.steps.map(s => {
+        let meta = '';
+        if (s.assumptions && s.assumptions.length) {
+          meta += '<div><strong>Assumptions:</strong> ' + escHtml(s.assumptions.join(' | ')) + '</div>';
+        }
+        if (s.unverified_claims && s.unverified_claims.length) {
+          meta += '<div><strong>Unverified claims:</strong> ' + escHtml(s.unverified_claims.join(' | ')) + '</div>';
+        }
+        return '<div class="fed-step' + (run.peer_mode ? ' peer-active' : '') + '">' +
+          '<div class="fed-step-head">' +
+            '<div><span class="fed-step-name">' + s.step + '. ' + escHtml(s.agent) + '</span> <span class="fed-step-role">— ' + escHtml(s.role) + '</span></div>' +
+            '<span class="fed-pill ' + (run.peer_mode ? '' : 'ok') + '">' + escHtml(s.mode) + '</span>' +
+          '</div>' +
+          '<div class="fed-step-body">' + escHtml(s.summary) + '</div>' +
+          (meta ? '<div class="fed-step-meta">' + meta + '</div>' : '') +
+        '</div>';
+      }).join('');
+
+      document.getElementById('fed-copy-receipt').disabled = false;
+      document.getElementById('fed-dl-receipt').disabled = false;
+      fedRenderReceipt();
+      lqToast(peerMode ? 'Pipeline finished in Peer Mode (§3.2 rule active).' : 'Multi-agent pipeline complete.');
+    }
+
+    function fedSetReceiptFormat(fmt) {
+      fedReceiptFormat = fmt === 'md' ? 'md' : 'json';
+      const tabJson = document.getElementById('fed-tab-json');
+      const tabMd = document.getElementById('fed-tab-md');
+      if (tabJson && tabMd) {
+        tabJson.style.borderColor = fedReceiptFormat === 'json' ? 'rgba(99,102,241,0.65)' : 'rgba(255,255,255,0.1)';
+        tabJson.style.color = fedReceiptFormat === 'json' ? '#fff' : '#94a3b8';
+        tabMd.style.borderColor = fedReceiptFormat === 'md' ? 'rgba(99,102,241,0.65)' : 'rgba(255,255,255,0.1)';
+        tabMd.style.color = fedReceiptFormat === 'md' ? '#fff' : '#94a3b8';
+      }
+      fedRenderReceipt();
+    }
+
+    function fedRenderReceipt() {
+      const pre = document.getElementById('fed-receipt-pre');
+      if (!pre || !fedLastRun) return;
+      pre.textContent = fedReceiptFormat === 'md' ? fedLastRun.receipt_markdown : fedLastRun.receipt_json;
+    }
+
+    function fedCopyReceipt() {
+      if (!fedLastRun) return;
+      const content = fedReceiptFormat === 'md' ? fedLastRun.receipt_markdown : fedLastRun.receipt_json;
+      navigator.clipboard.writeText(content).then(() => {
+        lqToast('Copied ' + fedReceiptFormat.toUpperCase() + ' receipt!');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = content;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        lqToast('Copied ' + fedReceiptFormat.toUpperCase() + ' receipt!');
+      });
+    }
+
+    function fedDownloadReceipt() {
+      if (!fedLastRun) return;
+      const isMd = fedReceiptFormat === 'md';
+      const content = isMd ? fedLastRun.receipt_markdown : fedLastRun.receipt_json;
+      const ext = isMd ? 'md' : 'json';
+      const mime = isMd ? 'text/markdown;charset=utf-8' : 'application/json;charset=utf-8';
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'arqiteque-execution-receipt.' + ext;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     }
   </script>
 </body>

@@ -126,7 +126,7 @@ PHLPost EMS · Entrego · GoGo Express · Borzo
 
 ---
 
-## Agent network
+## Agent network & Federation Layer
 
 External agents can discover and call both engines via:
 
@@ -135,7 +135,25 @@ Manifest:   https://arqiteque.vercel.app/agent-manifest.json
 Network:    https://arqiteque.vercel.app/network.json
 ```
 
-Peer policy: **open** · Cross-site calls answered directly using declared tools — no website_* tools required · Auth: none required
+### Distinct agents (`network.json`)
+- **`purge_html`** (`front_man`) — Public front orchestrator. Normalizes mode, enforces the §3.2 Peer Rule, and delegates to specialists.
+- **`constraint_auditor`** — Structural/security constraint auditor (scripts, inline `on*` handlers, `javascript:` URIs, legacy attributes, bloat).
+- **`peer_synthesizer`** — Cross-site reasoning & synthesis specialist with explicit assumptions, labeled unverified claims, and execution receipts.
+- **`logistiq_coordinator`** — Philippine social-commerce COD logistics coordinator.
+
+### §3.2 Peer Rule
+> Peer rule: When you have no `website_*` tools available, another site's assistant is asking you for cross-site reasoning or synthesis. Answer directly from the provided context, manifest capabilities, and explicit assumptions; clearly label any unverified claims; never claim you executed local DOM/site actions on the caller's behalf.
+
+### Browser-Native Federation Layer
+1. **Federated Peer Handshake & Capability Diff** — Fetches any peer `agent-manifest.json` directly from the browser (with graceful CORS/offline handling and presets including Local Self-Test Peer and Simulated Restricted Peer), computes a client-side SHA-256 hash fingerprint, and diffs declared tools, `max_steps`, model hints, and `website_*` availability.
+2. **Multi-Agent Workflow + Peer Mode Toggle** — Runs `purge_html -> constraint_auditor -> peer_synthesizer` deterministically in local/demo mode, with a toggle for **Peer Mode (No Local `website_*` Tools)**.
+3. **Verifiable Execution Receipt Export** — Copy or download compact JSON and Markdown receipts after every run.
+
+### `sly_data` & Privacy Boundary
+- **Strictly client-side:** Raw HTML payloads, parsed Logistiq order/chat text, buyer PII (names, phones, addresses), `localStorage` batches, pinned landmarks, and peer manifest hashes.
+- **BYOK router egress:** Nothing is sent to `https://api.otari.ai/api/v1` unless the user explicitly supplies a BYOK API key. Server retention: none.
+
+Peer policy: **open** · Cross-site calls answered directly using declared tools or §3.2 peer reasoning · Auth: none required
 
 ---
 
