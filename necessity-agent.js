@@ -643,9 +643,18 @@ const ArqitequeFederation = (function () {
       flags.push({ level: 'warn', label: 'Declared capability delta: ' + onlyLocal.length + ' local-only, ' + onlyPeer.length + ' peer-only.' });
     }
 
-    const peerPolicyText = JSON.stringify((peerData.manifest && peerData.manifest.peer_policy) || '') +
-      JSON.stringify((peerData.network && peerData.network.agents) || '');
-    const peerHasRule = peerPolicyText.toLowerCase().includes('website_*');
+    const peerPolicyLower = (
+      JSON.stringify((peerData.manifest && peerData.manifest.peer_policy) || '') +
+      ' ' +
+      JSON.stringify((peerData.network && peerData.network.agents) || '')
+    ).toLowerCase();
+    const peerHasRule =
+      peerPolicyLower.includes('when you have no website_*') ||
+      (peerPolicyLower.includes('peer rule') && peerPolicyLower.includes('website_*')) ||
+      (peerPolicyLower.includes('website_*') && (peerPolicyLower.includes('not available') || peerPolicyLower.includes('cross-site reasoning')));
+    if (!peerHasRule) {
+      flags.push({ level: 'warn', label: 'No explicit §3.2 peer rule detected in peer manifest or front agent instructions.' });
+    }
 
     return {
       shared_tools: sharedTools,
@@ -729,8 +738,10 @@ const ArqitequeFederation = (function () {
     try {
       const res = await fetchJsonWithTimeout(target, 7000);
       const peerHash = await sha256Hex(res.rawText);
-      let peerNetwork = null;
-      const firstNet = res.json && Array.isArray(res.json.networks) && res.json.networks[0];
+      const isDirectNetwork = res.json && !Array.isArray(res.json.networks) && (Array.isArray(res.json.agents) || Boolean(res.json.front_man));
+      let peerManifest = isDirectNetwork ? {} : res.json;
+      let peerNetwork = isDirectNetwork ? res.json : null;
+      const firstNet = !isDirectNetwork && res.json && Array.isArray(res.json.networks) && res.json.networks[0];
       if (firstNet && firstNet.hocon) {
         try {
           const baseOrigin = new URL(res.url).origin;
@@ -743,9 +754,9 @@ const ArqitequeFederation = (function () {
       }
       const peerData = {
         url: res.url,
-        label: new URL(res.url).hostname,
+        label: new URL(res.url).hostname + (isDirectNetwork ? ' (network.json)' : ''),
         mode: 'remote-live',
-        manifest: res.json,
+        manifest: peerManifest,
         network: peerNetwork,
         manifestHash: peerHash
       };
@@ -830,9 +841,11 @@ const ArqitequeFederation = (function () {
     if (a.removed_scripts_and_embeds > 0) auditFindings.push(a.removed_scripts_and_embeds + ' active script/embed element(s) flagged');
     if (a.removed_event_handlers > 0) auditFindings.push(a.removed_event_handlers + ' inline on* handler(s) flagged');
     if (a.removed_javascript_hrefs > 0) auditFindings.push(a.removed_javascript_hrefs + ' javascript: URI(s) flagged');
+    if (a.deprecated_tags_converted > 0) auditFindings.push(a.deprecated_tags_converted + ' deprecated tag(s) converted');
     if (a.stripped_styles > 0) auditFindings.push(a.stripped_styles + ' inline style attribute(s) flagged');
     if (a.stripped_legacy_attributes > 0) auditFindings.push(a.stripped_legacy_attributes + ' legacy HTML attribute(s) flagged');
     if (a.unwrapped_wrappers > 0) auditFindings.push(a.unwrapped_wrappers + ' redundant wrapper div/span(s) detected');
+    if (a.removed_empty_elements > 0) auditFindings.push(a.removed_empty_elements + ' empty element(s) flagged');
     if (a.removed_comments > 0) auditFindings.push(a.removed_comments + ' HTML comment(s) detected');
 
     steps.push({
@@ -903,13 +916,22 @@ const ArqitequeFederation = (function () {
       audit_result: auditResult,
       total_latency_ms: totalMs,
       privacy_boundary: SLY_DATA_BOUNDARY,
-      peer_handshake_summary: opts.peerHandshake && opts.peerHandshake.ok
-        ? {
-            target: opts.peerHandshake.target,
-            mode: opts.peerHandshake.mode,
-            peer_sha256: opts.peerHandshake.peer.manifestHash,
-            flags_count: opts.peerHandshake.diff.flags.length
-          }
+      peer_handshake_summary: opts.peerHandshake
+        ? (opts.peerHandshake.ok
+            ? {
+                ok: true,
+                target: opts.peerHandshake.target,
+                mode: opts.peerHandshake.mode,
+                peer_sha256: opts.peerHandshake.peer.manifestHash,
+                peer_has_rule: opts.peerHandshake.diff.peer_has_rule,
+                flags_count: opts.peerHandshake.diff.flags.length
+              }
+            : {
+                ok: false,
+                target: opts.peerHandshake.target,
+                mode: opts.peerHandshake.mode || 'remote-error',
+                error: opts.peerHandshake.error
+              })
         : null
     };
 
@@ -925,6 +947,7 @@ const ArqitequeFederation = (function () {
       timestamp: run.timestamp,
       execution_engine: run.execution_engine,
       manifest_sha256: run.manifest_sha256,
+      manifest_source: run.manifest_source,
       peer_mode: run.peer_mode,
       peer_rule_triggered: run.peer_rule_triggered,
       agents_invoked: run.agents_invoked,
@@ -950,7 +973,7 @@ const ArqitequeFederation = (function () {
       '# ARQITEQUE Verifiable Execution Receipt',
       '',
       '- **Timestamp:** `' + run.timestamp + '`',
-      '- **Manifest SHA-256:** `' + run.manifest_sha256 + '`',
+      '- **Manifest SHA-256:** `' + run.manifest_sha256 + '` (`' + run.manifest_source + '`)',
       '- **Execution Engine:** ' + run.execution_engine,
       '- **Peer Mode (No `website_*` Tools):** ' + (run.peer_mode ? 'ON (§3.2 Peer Rule triggered)' : 'OFF (Local browser tools active)'),
       '- **Agents Invoked:** ' + run.agents_invoked.map(a => '`' + a + '`').join(' -> '),
@@ -967,9 +990,15 @@ const ArqitequeFederation = (function () {
     }
     if (run.peer_handshake_summary) {
       lines.push('## Peer Handshake');
-      lines.push('- **Target:** `' + run.peer_handshake_summary.target + '` (' + run.peer_handshake_summary.mode + ')');
-      lines.push('- **Peer SHA-256:** `' + run.peer_handshake_summary.peer_sha256 + '`');
-      lines.push('- **Diff Flags:** ' + run.peer_handshake_summary.flags_count);
+      if (run.peer_handshake_summary.ok === false) {
+        lines.push('- **Target:** `' + run.peer_handshake_summary.target + '` (CORS / Offline)');
+        lines.push('- **Error:** ' + run.peer_handshake_summary.error);
+      } else {
+        lines.push('- **Target:** `' + run.peer_handshake_summary.target + '` (' + run.peer_handshake_summary.mode + ')');
+        lines.push('- **Peer SHA-256:** `' + run.peer_handshake_summary.peer_sha256 + '`');
+        lines.push('- **§3.2 Peer Rule Present:** ' + (run.peer_handshake_summary.peer_has_rule ? 'Yes' : 'No'));
+        lines.push('- **Diff Flags:** ' + run.peer_handshake_summary.flags_count);
+      }
       lines.push('');
     }
     lines.push('## Privacy & Consent Boundary (`sly_data`)');
@@ -985,6 +1014,7 @@ const ArqitequeFederation = (function () {
     hydrateAgentInstructions,
     sha256Hex,
     loadLocalArtifacts,
+    buildCapabilityDiff,
     handshakePeer,
     runMultiAgentWorkflow,
     buildReceiptJson,

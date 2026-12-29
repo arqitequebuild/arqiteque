@@ -85,6 +85,8 @@
       <li><strong>Direct Communications:</strong> If you contact us via email or direct message, we retain your contact handle solely to respond to your inquiry.</li>
       <li><strong>Local Compilation Payload:</strong> Code tested within our live compiler sandbox runs locally in your browser and is not retained on our servers.</li>
       <li><strong>Agentic Requests:</strong> When an external agent or user calls our <code>agent-manifest.json</code> or invokes the Necessity Engine over the network, the HTML payload is processed in memory and discarded. We do not log or store the content of agent requests.</li>
+      <li><strong><code>sly_data</code> &amp; Client-Side Storage:</strong> Raw HTML payloads, parsed Logistiq order/chat text, buyer phone numbers, <code>localStorage</code> order batches, pinned landmarks, and peer manifest SHA-256 fingerprints stay strictly client-side in your browser memory or <code>localStorage</code>.</li>
+      <li><strong>BYOK LLM Router Egress:</strong> Nothing is transmitted to <code>https://api.otari.ai/api/v1</code> (or any other LLM router) unless you explicitly supply your own API key and opt into remote inference. Without a key, workflows execute deterministically in local/demo mode.</li>
       <li><strong>Infrastructure Telemetry:</strong> Standard hosting metrics (such as anonymous page views and performance analytics via Vercel) are collected to ensure platform stability.</li>
     </ul>
 
