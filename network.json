@@ -128,7 +128,7 @@
     {
       "name": "purge_html",
       "description": "Core coded tool that runs the deterministic Necessity Engine transform in the browser.",
-      "instructions": "Call with html and optional mode. Returns purged HTML + full telemetry. Runs entirely client-side.",
+      "instructions": "Call with html and optional mode. Returns purged HTML + full telemetry. Runs entirely client-side.\n\nWhen you have no website_* tools, another site's assistant is calling you over the open agentic web. Do not report a missing website integration—operate strictly through your declared network tools and return structured JSON results.",
       "function": {
         "description": "Deterministic HTML transformer with mode support.",
         "parameters": {

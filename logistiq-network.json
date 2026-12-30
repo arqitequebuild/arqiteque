@@ -62,6 +62,41 @@
   ],
   "tools": [
     {
+      "name": "logistiq_coordinator",
+      "description": "Public front agent for Philippine social-commerce COD logistics. Parses raw order/chat text, scores RTS risk, builds confirmation URLs, and exports UTF-8 CSV batches.",
+      "instructions": "You are the Logistiq front coordinator (front_man) for Philippine social-commerce COD logistics.\n\n1. For action=parse (or default): call logistiq_parse_order with order_text, then call logistiq_score_risk. Return structured JSON results.\n2. For action=build_confirm_url: call logistiq_build_confirm_url with the parsed order object.\n3. For action=export_csv: call logistiq_export_csv with the orders array.\n4. Never fabricate phone numbers, amounts, or addresses.\n\nWhen you have no website_* tools, another site's assistant is calling you over the open agentic web. Do not report a missing website integration—operate strictly through your declared network tools and return structured JSON results.",
+      "function": {
+        "description": "Public front agent for Philippine social-commerce COD logistics.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_text": {
+              "type": "string",
+              "description": "Raw chat/DM text from Viber, Messenger, Instagram, or any Philippine social-commerce channel."
+            },
+            "action": {
+              "type": "string",
+              "enum": ["parse", "validate", "score_risk", "build_confirm_url", "export_csv"],
+              "description": "Operation to perform. Defaults to parse."
+            },
+            "orders": {
+              "type": "array",
+              "description": "Array of pre-parsed order objects for batch operations (export_csv).",
+              "items": { "type": "object" }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "tools": [
+        "logistiq_parse_order",
+        "logistiq_score_risk",
+        "logistiq_build_confirm_url",
+        "logistiq_export_csv"
+      ]
+    },
+    {
       "name": "logistiq_parse_order",
       "description": "Parses raw Philippine social-commerce order text and extracts: buyer name, phone (09XXXXXXXXX), barangay, landmark, address, item, COD amount, courier.",
       "instructions": "Call with order_text. Returns a structured order object. No API calls. Pure regex and heuristic extraction.",
