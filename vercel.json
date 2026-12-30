@@ -24,7 +24,7 @@
       "continue": true
     },
     {
-      "src": "^/(agent-manifest\\.json|network\\.json)$",
+      "src": "^/(agent-manifest\\.json|network\\.json|logistiq-network\\.json)$",
       "dest": "/$1",
       "headers": {
         "Content-Type": "application/json; charset=utf-8",

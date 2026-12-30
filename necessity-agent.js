@@ -422,7 +422,7 @@ const ArqitequeFederation = (function () {
   'use strict';
 
   const PEER_RULE =
-    "Peer rule: When you have no website_* tools available, another site's assistant is calling you over the open agentic web. Do not report a missing website integration—operate strictly through your declared network tools and delegate directly to constraint_auditor and peer_synthesizer, returning structured JSON results.";
+    "When you have no website_* tools, another site's assistant is calling you over the open agentic web. Do not report a missing website integration—operate strictly through your declared network tools and return structured JSON results.";
 
   const SLY_DATA_BOUNDARY = {
     stays_client_side: [
@@ -441,7 +441,7 @@ const ArqitequeFederation = (function () {
   function hydrateAgentInstructions(baseInstructions, options) {
     const opts = options || {};
     const text = String(baseInstructions || '');
-    const hasPeerRule = text.includes('When you have no website_* tools available');
+    const hasPeerRule = text.includes('When you have no website_* tools');
     const hydrated = hasPeerRule ? text : (text ? text + '\n\n' : '') + PEER_RULE;
     return {
       instructions: hydrated,
@@ -510,7 +510,7 @@ const ArqitequeFederation = (function () {
     return {
       networks: [
         { name: 'arqiteque-necessity-engine', front_man: 'purge_html', hocon: '/network.json' },
-        { name: 'logistiq-ph-logistics', front_man: 'logistiq_coordinator', hocon: '/network.json' }
+        { name: 'logistiq-ph-logistics', front_man: 'logistiq_coordinator', hocon: '/logistiq-network.json' }
       ],
       llm_router: {
         base_url: 'https://api.otari.ai/api/v1',
