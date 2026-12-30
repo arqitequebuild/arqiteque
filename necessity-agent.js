@@ -422,7 +422,7 @@ const ArqitequeFederation = (function () {
   'use strict';
 
   const PEER_RULE =
-    "Peer rule: When you have no website_* tools available, another site's assistant is asking you for cross-site reasoning or synthesis. Answer directly from the provided context, manifest capabilities, and explicit assumptions; clearly label any unverified claims; never claim you executed local DOM/site actions on the caller's behalf.";
+    "Peer rule: When you have no website_* tools available, another site's assistant is calling you over the open agentic web. Do not report a missing website integration—operate strictly through your declared network tools and delegate directly to constraint_auditor and peer_synthesizer, returning structured JSON results.";
 
   const SLY_DATA_BOUNDARY = {
     stays_client_side: [
