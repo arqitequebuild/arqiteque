@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060714">
   <title>Privacy Policy | ARQITEQUE</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/noykxs5v/image/upload/v1794643418/Neon_Cyberpunk_A_Emblem-removebg-preview_whjq3c.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -61,6 +63,10 @@
       color: #ffffff;
       font-weight: 500;
     }
+    code {
+      color: #a5b4fc;
+      font-size: 0.92em;
+    }
     a {
       color: #38bdf8;
       text-decoration: none;
@@ -72,32 +78,31 @@
 </head>
 <body>
   <div class="container">
-    <a href="/" class="back-link">← Return to ARQITEQUE Engine</a>
-    
+    <a href="/" class="back-link">← Return to ARQITEQUE</a>
+
     <h1>Privacy Policy</h1>
-    <div class="last-updated">Last Updated: November 2026</div>
+    <div class="last-updated">Last Updated: December 2026</div>
 
-    <p>At ARQITEQUE, privacy is engineered into our architecture. Because our compiler and agent runtime execute client-side, your data footprint remains minimal.</p>
+    <p>ARQITEQUE is a static, browser-native Open Agentic Web node. There is <strong>no hosted backend database or custom application log store</strong> for user or agent payloads.</p>
 
-    <h2>1. Information We Process</h2>
-    <p>We adhere to strict zero-bloat data principles:</p>
+    <h2>1. Data Boundaries &amp; Processing</h2>
     <ul>
-      <li><strong>Direct Communications:</strong> If you contact us via email or direct message, we retain your contact handle solely to respond to your inquiry.</li>
-      <li><strong>Local Compilation Payload:</strong> Code tested within our live compiler sandbox runs locally in your browser and is not retained on our servers.</li>
-      <li><strong>Agentic Requests:</strong> When an external agent or user calls our <code>agent-manifest.json</code> or invokes the Necessity Engine over the network, the HTML payload is processed in memory and discarded. We do not log or store the content of agent requests.</li>
-      <li><strong><code>sly_data</code> &amp; Client-Side Storage:</strong> Raw HTML payloads, parsed Logistiq order/chat text, buyer phone numbers, <code>localStorage</code> order batches, pinned landmarks, and peer manifest SHA-256 fingerprints stay strictly client-side in your browser memory or <code>localStorage</code>.</li>
-      <li><strong>BYOK LLM Router Egress:</strong> Nothing is transmitted to <code>https://api.otari.ai/api/v1</code> (or any other LLM router) unless you explicitly supply your own API key and opt into remote inference. Without a key, workflows execute deterministically in local/demo mode.</li>
-      <li><strong>Infrastructure Telemetry:</strong> Standard hosting metrics (such as anonymous page views and performance analytics via Vercel) are collected to ensure platform stability.</li>
+      <li><strong>No Backend Storage:</strong> ARQITEQUE does not operate a server-side database or application log store capturing HTML payloads, order text, or agent requests.</li>
+      <li><strong>Client-Side Storage (<code>sly_data</code>):</strong> Raw HTML payloads, purged outputs, parsed Logistiq order/chat text, buyer names, phone numbers, addresses, <code>localStorage</code> order batches, pinned landmarks, and peer manifest SHA-256 hashes remain strictly client-side in your browser memory or <code>localStorage</code>.</li>
+      <li><strong>Public CORS Manifests &amp; Peer Delegation:</strong> Static files — <code>agent-manifest.json</code>, <code>network.json</code>, and <code>logistiq-network.json</code> — are served publicly with CORS enabled so external callers can load declared agent definitions (<code>purge_html</code>, <code>constraint_auditor</code>, <code>peer_synthesizer</code>, <code>logistiq_coordinator</code>) directly. Any execution occurs in the browser or the calling agent's own runtime.</li>
+      <li><strong>Direct Peer Fetches:</strong> When you run a handshake in the Federation UI, your browser fetches the target peer URL directly under browser CORS policy without a server-side proxy.</li>
+      <li><strong>Opt-In BYOK Router Egress:</strong> Nothing is sent to <code>https://api.otari.ai/api/v1</code> unless you explicitly supply your own API key and opt into remote LLM inference. Without a key, all workflows run deterministically in local/demo mode with zero outbound LLM requests.</li>
+      <li><strong>Direct Communications:</strong> If you email or message us, your contact details are used solely to respond to your inquiry.</li>
     </ul>
 
-    <h2>2. How Data is Utilized</h2>
-    <p>Any collected information is used strictly for maintaining platform performance, responding to developer inquiries, and optimizing our <strong>agentic network interfaces</strong>.</p>
+    <h2>2. Third-Party Hosting &amp; Infrastructure</h2>
+    <p>ARQITEQUE is hosted statically via <strong>Vercel</strong> and <strong>GitHub</strong>. Standard infrastructure logs and hosting telemetry (such as HTTP requests, IP metadata, or platform analytics generated by Vercel/GitHub) are governed by those providers' own privacy and security policies. Optional peer URLs and BYOK router requests are governed by the respective third-party services.</p>
 
-    <h2>3. Third-Party Infrastructure</h2>
-    <p>ARQITEQUE is hosted via secure cloud infrastructure (Vercel and GitHub). These providers operate under their own independent privacy and security standards.</p>
+    <h2>3. Warranty &amp; Liability</h2>
+    <p>ARQITEQUE is provided "as is" and "as available" without warranties of any kind. See the <a href="/terms.html">Terms of Service</a> for full warranty disclaimers and limitations of liability.</p>
 
     <h2>4. Contact</h2>
-    <p>For privacy-related inquiries or data removal requests, reach out directly to <a href="mailto:arqiteque.build@gmail.com">arqiteque.build@gmail.com</a>.</p>
+    <p>For privacy inquiries or requests, contact <a href="mailto:arqiteque.build@gmail.com">arqiteque.build@gmail.com</a>.</p>
   </div>
 </body>
 </html>

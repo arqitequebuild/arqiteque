@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060714">
   <title>Terms of Service | ARQITEQUE</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/noykxs5v/image/upload/v1794643418/Neon_Cyberpunk_A_Emblem-removebg-preview_whjq3c.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -61,31 +63,49 @@
       color: #ffffff;
       font-weight: 500;
     }
+    code {
+      color: #a5b4fc;
+      font-size: 0.92em;
+    }
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <a href="/" class="back-link">← Return to ARQITEQUE</a>
-    
+
     <h1>Terms of Service</h1>
-    <div class="last-updated">Last Updated: November 2026</div>
+    <div class="last-updated">Last Updated: December 2026</div>
 
-    <p>Welcome to ARQITEQUE. By accessing our web platform, compiling code through our client-side engine, or interacting with our Open Agentic Web nodes, you agree to the following terms.</p>
+    <p>By accessing ARQITEQUE, running its client-side HTML engine or Logistiq utilities, or loading its static Open Agentic Web manifests, you agree to these terms.</p>
 
-    <h2>1. Platform Scope & Software Use</h2>
-    <p>ARQITEQUE operates as a zero-bloat, client-side autonomous web compilation engine and <strong>Open Agentic Web node</strong>. The software, platform utilities, and API endpoints are provided to demonstrate high-performance web architecture, deterministic DOM processing, and <strong>autonomous agentic execution standards</strong>.</p>
+    <h2>1. Platform Scope &amp; Static Architecture</h2>
+    <p>ARQITEQUE is a static, browser-native Open Agentic Web node hosted via <strong>Vercel</strong> and <strong>GitHub</strong>. There is no hosted backend database or custom application log store for user or agent payloads. Public, CORS-enabled JSON manifests — <code>agent-manifest.json</code>, <code>network.json</code>, and <code>logistiq-network.json</code> — are served statically for direct browser or peer-agent discovery.</p>
 
-    <h2>2. Client-Side Execution & Data Processing</h2>
-    <p>Our code compiler and tree-shaker execute locally within your browser environment. ARQITEQUE does not permanently store source code payloads inputted into the live compilation sandbox unless explicitly exported or saved by the user. When external AI agents invoke our network, the payload is processed in-memory and discarded immediately after the response is generated.</p>
+    <h2>2. Client-Side Execution &amp; Peer Delegation</h2>
+    <p>All site tools run locally in your browser or within the calling agent's own runtime. Peer delegation is declared across four agents: <code>purge_html</code>, <code>constraint_auditor</code>, <code>peer_synthesizer</code>, and <code>logistiq_coordinator</code>. Data classified as <code>sly_data</code> (raw HTML payloads, parsed Logistiq order text, buyer fields, <code>localStorage</code> batches, pinned landmarks, and peer manifest SHA-256 hashes) remains strictly client-side.</p>
+    <p>Remote LLM inference is strictly opt-in via Bring-Your-Own-Key (BYOK). Nothing is sent to <code>https://api.otari.ai/api/v1</code> unless you supply your own API key and enable remote inference; without a key, workflows execute deterministically in local mode.</p>
 
-    <h2>3. Intellectual Property & Code Ownership</h2>
-    <p>All core interface designs, proprietary compilation shaders, agent-manifest structures, branding assets, and system architecture remain the exclusive intellectual property of ARQITEQUE. You retain full ownership and rights over any custom code payloads you process, compile, or export via our platform.</p>
+    <h2>3. Intellectual Property &amp; Output Ownership</h2>
+    <p>ARQITEQUE's interface design, canvas visuals, manifest schemas, branding assets, and static code remain the property of ARQITEQUE. You retain ownership of any HTML payloads, order data, exported CSVs, and execution receipts you process locally through the site.</p>
 
-    <h2>4. Disclaimer of Warranties</h2>
-    <p>ARQITEQUE is provided on an "as is" and "as available" basis without warranties of any kind, either express or implied. We do not guarantee uninterrupted availability of experimental <strong>agentic network integrations</strong> across all third-party AI assistants, environments, or browsers.</p>
+    <h2>4. Third-Party Hosting &amp; External Peers</h2>
+    <p>ARQITEQUE is delivered through third-party infrastructure (Vercel and GitHub) and fetches peer manifests directly from external URLs you choose under browser CORS policy. Third-party services, peer nodes, and optional BYOK routers operate under their own terms and privacy policies.</p>
 
-    <h2>5. Limitation of Liability</h2>
-    <p>ARQITEQUE and its maintainers shall not be liable for any direct, indirect, incidental, or consequential damages resulting from the use, compilation latency, or deployment of code generated through our system.</p>
+    <h2>5. Disclaimer of Warranties</h2>
+    <p>ARQITEQUE is provided on an "as is" and "as available" basis without warranties of any kind, express or implied. We do not warrant uninterrupted availability, accuracy of cross-site peer outputs, or compatibility across all browsers, external agents, or third-party hosts.</p>
+
+    <h2>6. Limitation of Liability</h2>
+    <p>ARQITEQUE and its maintainers shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the site, its static manifests, client-side tools, exported outputs, or interactions with external peer nodes or BYOK endpoints.</p>
+
+    <h2>7. Contact</h2>
+    <p>For legal or platform inquiries, contact <a href="mailto:arqiteque.build@gmail.com">arqiteque.build@gmail.com</a>.</p>
   </div>
 </body>
 </html>
