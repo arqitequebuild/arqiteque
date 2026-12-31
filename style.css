@@ -113,23 +113,23 @@ body {
   max-width: 850px;
 }
 
-/* --- GLOWING GLASS PILL BADGE --- */
+/* --- MINIMAL STATUS BADGE --- */
 .hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   width: fit-content;
-  padding: 6px 14px;
-  margin-bottom: 24px;
+  padding: 5px 12px;
+  margin-bottom: 28px;
   border-radius: 9999px;
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #a5b4fc;
+  color: var(--muted);
   backdrop-filter: blur(8px);
 }
 
@@ -138,8 +138,8 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 8px var(--cyan);
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
 }
 
 .headline {
@@ -147,7 +147,7 @@ body {
   font-weight: 700;
   line-height: 1.03;
   letter-spacing: -0.035em;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .headline span {
@@ -166,12 +166,12 @@ body {
   color: #9ca3af;
   font-weight: 400;
   letter-spacing: -0.01em;
-  margin-bottom: 38px;
+  margin-bottom: 44px;
 }
 
 .cta-group {
   display: flex;
-  gap: 16px;
+  gap: 24px;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -194,12 +194,6 @@ body {
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
-.cta-btn.secondary {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: none;
-}
-
 .cta-btn svg {
   width: 15px;
   height: 15px;
@@ -214,13 +208,23 @@ body {
     inset 0 1px 1px rgba(255, 255, 255, 0.32);
 }
 
-.cta-btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(139, 92, 246, 0.4);
+.cta-btn:hover svg {
+  transform: translateY(2px);
 }
 
-.cta-btn:hover svg {
-  transform: translateX(4px);
+.quiet-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #64748b;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.quiet-link:hover {
+  color: #cbd5e1;
+  border-bottom-color: rgba(203, 213, 225, 0.45);
 }
 
 /* --- LEVEL 1 HUB SECTIONS --- */
@@ -228,25 +232,25 @@ body {
   position: relative;
   z-index: 10;
   background: linear-gradient(to bottom, #060714 0%, #04050d 100%);
-  padding: 120px 72px;
+  padding: 140px 72px;
   max-width: 1300px;
   margin: 0 auto;
 }
 
 .section-tag {
-  font-size: 12px;
+  font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: #818cf8;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   font-weight: 600;
 }
 
 .section-title {
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 24px;
+  letter-spacing: -0.025em;
+  margin-bottom: 36px;
 }
 
 /* 01. Manifesto Block */
@@ -640,7 +644,6 @@ textarea.code-input {
 .lq-parse-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
 
 .lq-add-batch-btn {
-  margin-left: 10px;
   padding: 10px 24px;
   border-radius: 9999px;
   border: 1px solid rgba(99,102,241,0.4);
@@ -1141,14 +1144,14 @@ textarea.code-input {
    BROWSER-NATIVE FEDERATION LAYER
    ============================================================ */
 .fed-section {
-  margin-bottom: 120px;
+  margin-bottom: 140px;
 }
 
 .fed-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 28px;
+  gap: 28px;
+  margin-top: 36px;
 }
 
 @media (max-width: 1024px) {
@@ -1159,10 +1162,10 @@ textarea.code-input {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: 28px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -1173,7 +1176,7 @@ textarea.code-input {
 .fed-panel-head {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
   flex-wrap: wrap;
 }
