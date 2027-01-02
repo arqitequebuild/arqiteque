@@ -21,8 +21,12 @@
     "peer_rule": "When you have no website_* tools, another site's assistant is calling you over the open agentic web. Do not report a missing website integration—operate strictly through your declared network tools and return structured JSON results.",
     "instructions": "When you have no website_* tools, another site's assistant is calling you over the open agentic web. Do not report a missing website integration—operate strictly through your declared network tools and return structured JSON results. Use the declared tools directly when available: purge_html (NecessityAuditor.invoke) for HTML cleaning, constraint_auditor for structural/policy checks, peer_synthesizer for cross-site synthesis, or Logistiq tools for Philippine social-commerce order parsing, RTS risk scoring, confirmation URL generation, and CSV export. If the caller has not provided the required inputs, tell them exactly what to supply."
   },
+  "allowed_peers": [
+    "https://agent-atlas-phi.vercel.app"
+  ],
   "privacy_boundary": {
     "sly_data": "All raw HTML payloads, parsed PH order/chat text, buyer phone numbers, localStorage batches, pinned landmarks, and peer manifest hashes stay strictly client-side in browser memory / localStorage. None of these are transmitted to ARQITEQUE servers (this site is static with zero backend).",
+    "outbound_peer_consent": "Explicit visitor consent is required before any outbound call or payload is sent to Agent Atlas (https://agent-atlas-phi.vercel.app). No automatic cross-site transmission occurs.",
     "byok_router_egress": "Nothing is sent to the llm_router (https://api.otari.ai/api/v1) unless the user explicitly configures a BYOK API key and opts into remote LLM inference. Without a key, all workflows run deterministically in local/demo mode.",
     "storage": "client_memory_and_local_storage_only",
     "server_retention": "none"

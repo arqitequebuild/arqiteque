@@ -81,7 +81,7 @@
     <a href="/" class="back-link">← Return to ARQITEQUE</a>
 
     <h1>Privacy Policy</h1>
-    <div class="last-updated">Last Updated: December 2026</div>
+    <div class="last-updated">Last Updated: January 2027</div>
 
     <p>ARQITEQUE is a static, browser-native Open Agentic Web node. There is <strong>no hosted backend database or custom application log store</strong> for user or agent payloads.</p>
 
@@ -90,6 +90,7 @@
       <li><strong>No Backend Storage:</strong> ARQITEQUE does not operate a server-side database or application log store capturing HTML payloads, order text, or agent requests.</li>
       <li><strong>Client-Side Storage (<code>sly_data</code>):</strong> Raw HTML payloads, purged outputs, parsed Logistiq order/chat text, buyer names, phone numbers, addresses, <code>localStorage</code> order batches, pinned landmarks, and peer manifest SHA-256 hashes remain strictly client-side in your browser memory or <code>localStorage</code>.</li>
       <li><strong>Public CORS Manifests &amp; Peer Delegation:</strong> Static files — <code>agent-manifest.json</code>, <code>network.json</code>, and <code>logistiq-network.json</code> — are served publicly with CORS enabled so external callers can load declared agent definitions (<code>purge_html</code>, <code>constraint_auditor</code>, <code>peer_synthesizer</code>, <code>logistiq_coordinator</code>) directly. Any execution occurs in the browser or the calling agent's own runtime.</li>
+      <li><strong>Agent Atlas Outbound Peer:</strong> ARQITEQUE declares <a href="https://agent-atlas-phi.vercel.app" target="_blank" rel="noopener noreferrer">https://agent-atlas-phi.vercel.app</a> as an allowed outbound peer for cross-site synthesis. Explicit visitor consent is required before any outbound call or payload is sent to Agent Atlas.</li>
       <li><strong>Direct Peer Fetches:</strong> When you run a handshake in the Federation UI, your browser fetches the target peer URL directly under browser CORS policy without a server-side proxy.</li>
       <li><strong>Opt-In BYOK Router Egress:</strong> Nothing is sent to <code>https://api.otari.ai/api/v1</code> unless you explicitly supply your own API key and opt into remote LLM inference. Without a key, all workflows run deterministically in local/demo mode with zero outbound LLM requests.</li>
       <li><strong>Direct Communications:</strong> If you email or message us, your contact details are used solely to respond to your inquiry.</li>
@@ -103,6 +104,17 @@
 
     <h2>4. Contact</h2>
     <p>For privacy inquiries or requests, contact <a href="mailto:arqiteque.build@gmail.com">arqiteque.build@gmail.com</a>.</p>
+
+    <footer style="margin-top:48px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08); color:#52525b; font-size:13px;">© <span id="copyright-years">2026</span> ARQITEQUE</footer>
   </div>
+  <script>
+    (function () {
+      var el = document.getElementById('copyright-years');
+      if (el) {
+        var y = new Date().getFullYear();
+        el.textContent = y > 2026 ? '2026-' + y : '2026';
+      }
+    })();
+  </script>
 </body>
 </html>

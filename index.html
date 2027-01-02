@@ -714,7 +714,8 @@
           </svg>
         </a>
 
-        <a href="/agent-manifest.json" target="_blank" rel="noopener noreferrer" class="quiet-link">/agent-manifest.json ↗</a>
+        <button type="button" class="quiet-link" style="background:none;border-top:none;border-left:none;border-right:none;cursor:pointer;" onclick="openManifestModal()">View Manifest</button>
+        <a href="/agent-manifest.json" target="_blank" rel="noopener noreferrer" class="quiet-link">Manifest ↗</a>
       </div>
     </main>
   </div>
@@ -797,8 +798,13 @@ https://arqiteque.vercel.app/agent-manifest.json<br><br>
           <div class="fed-presets">
             <button type="button" class="fed-chip" onclick="fedSelectPreset('self')">Self-Test</button>
             <button type="button" class="fed-chip" onclick="fedSelectPreset('demo-peer-restricted')">Restricted Demo</button>
-            <button type="button" class="fed-chip" onclick="fedSelectPreset('https://arqiteque.vercel.app/agent-manifest.json')">Live URL</button>
+            <button type="button" class="fed-chip" onclick="fedSelectPreset('https://agent-atlas-phi.vercel.app/agent-manifest.json')">Agent Atlas</button>
           </div>
+
+          <label class="fed-toggle-label" for="fed-atlas-consent" style="font-size:12px; color:#94a3b8;">
+            <input id="fed-atlas-consent" type="checkbox">
+            <span>Consent: allow outbound call to Agent Atlas (<code>agent-atlas-phi.vercel.app</code>)</span>
+          </label>
 
           <div id="fed-hs-output" class="fed-output-box" aria-live="polite">
             Run Handshake or pick a preset.
@@ -1183,9 +1189,27 @@ https://arqiteque.vercel.app/agent-manifest.json<br><br>
         <a href="/privacy.html">Privacy</a>
       </div>
 
-      <p class="footer-copy">© 2026 ARQITEQUE</p>
+      <p class="footer-copy">© <span id="copyright-years">2026</span> ARQITEQUE</p>
     </div>
   </footer>
+
+  <!-- LIVE MANIFEST VIEWER MODAL -->
+  <div id="manifest-modal" class="manifest-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="manifest-modal-title" onclick="if(event.target===this) closeManifestModal()">
+    <div class="manifest-modal">
+      <div class="manifest-modal-head">
+        <span id="manifest-modal-title" class="manifest-modal-title">/agent-manifest.json</span>
+        <div class="manifest-modal-actions">
+          <button type="button" class="fed-btn secondary" style="padding:6px 12px; font-size:12px;" onclick="copyManifestModal()">Copy</button>
+          <a href="/agent-manifest.json" target="_blank" rel="noopener noreferrer" class="fed-btn secondary" style="padding:6px 12px; font-size:12px; text-decoration:none;">Raw ↗</a>
+          <button type="button" class="fed-btn secondary" style="padding:6px 12px; font-size:12px;" onclick="closeManifestModal()" aria-label="Close">Close</button>
+        </div>
+      </div>
+      <div class="manifest-modal-body">
+        <div id="manifest-summary" class="manifest-summary-grid"></div>
+        <pre id="manifest-raw" class="manifest-raw-pre">Loading /agent-manifest.json…</pre>
+      </div>
+    </div>
+  </div>
 
   <!-- PARTICLE CANVAS ANIMATION & ENGINE SCRIPT -->
   <script src="necessity-agent.js"></script>
@@ -1653,9 +1677,20 @@ https://arqiteque.vercel.app/agent-manifest.json<br><br>
 
       badge.className = 'fed-pill';
       badge.textContent = 'Checking…';
+
+      const targetVal = (input.value || '').trim();
+      const atlasConsent = document.getElementById('fed-atlas-consent');
+      if (targetVal.toLowerCase().includes('agent-atlas-phi.vercel.app') && !(atlasConsent && atlasConsent.checked)) {
+        badge.className = 'fed-pill warn';
+        badge.textContent = 'Consent Needed';
+        out.innerHTML =
+          '<div class="fed-flag warn"><strong>Consent required:</strong> Check <em>Consent: allow outbound call to Agent Atlas</em> before calling <code>agent-atlas-phi.vercel.app</code>.</div>';
+        return;
+      }
+
       out.textContent = 'Checking manifest…';
 
-      const res = await ArqitequeFederation.handshakePeer(input.value);
+      const res = await ArqitequeFederation.handshakePeer(targetVal);
       fedLastHandshake = res;
 
       if (!res.ok) {
@@ -1806,6 +1841,71 @@ https://arqiteque.vercel.app/agent-manifest.json<br><br>
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
+
+    /* Live Manifest Viewer Modal */
+    let _manifestRawCache = '';
+
+    async function openManifestModal() {
+      const modal = document.getElementById('manifest-modal');
+      const rawEl = document.getElementById('manifest-raw');
+      const sumEl = document.getElementById('manifest-summary');
+      if (!modal || !rawEl || !sumEl) return;
+      modal.classList.add('open');
+      rawEl.textContent = 'Fetching /agent-manifest.json…';
+      sumEl.innerHTML = '';
+      try {
+        const res = await fetch('/agent-manifest.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        _manifestRawCache = text;
+        rawEl.textContent = text;
+        const data = JSON.parse(text);
+        const nets = (data.networks || []).map(n => n.name + ' (' + n.front_man + ')').join(', ') || '—';
+        const caps = (data.capabilities || []).map(c => c.id).join(', ') || '—';
+        const peers = (data.allowed_peers || []).join(', ') || '—';
+        sumEl.innerHTML =
+          '<div class="manifest-summary-card"><div class="label">Networks</div><div class="val">' + escHtml(nets) + '</div></div>' +
+          '<div class="manifest-summary-card"><div class="label">Capabilities</div><div class="val">' + escHtml(caps) + '</div></div>' +
+          '<div class="manifest-summary-card"><div class="label">Allowed Peers</div><div class="val">' + escHtml(peers) + '</div></div>' +
+          '<div class="manifest-summary-card"><div class="label">Deployment</div><div class="val">' + escHtml((data.deployment && data.deployment.mode) || 'static') + ' · zero backend</div></div>';
+      } catch (err) {
+        rawEl.textContent = 'Unable to fetch /agent-manifest.json (' + (err && err.message ? err.message : 'error') + ').';
+      }
+    }
+
+    function closeManifestModal() {
+      const modal = document.getElementById('manifest-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function copyManifestModal() {
+      const text = _manifestRawCache || document.getElementById('manifest-raw').textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        lqToast('Manifest copied!');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        lqToast('Manifest copied!');
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeManifestModal();
+    });
+
+    /* Auto-updating copyright year */
+    (function () {
+      const el = document.getElementById('copyright-years');
+      if (el) {
+        const y = new Date().getFullYear();
+        el.textContent = y > 2026 ? '2026-' + y : '2026';
+      }
+    })();
   </script>
 </body>
 </html>

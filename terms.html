@@ -81,7 +81,7 @@
     <a href="/" class="back-link">← Return to ARQITEQUE</a>
 
     <h1>Terms of Service</h1>
-    <div class="last-updated">Last Updated: December 2026</div>
+    <div class="last-updated">Last Updated: January 2027</div>
 
     <p>By accessing ARQITEQUE, running its client-side HTML engine or Logistiq utilities, or loading its static Open Agentic Web manifests, you agree to these terms.</p>
 
@@ -90,6 +90,7 @@
 
     <h2>2. Client-Side Execution &amp; Peer Delegation</h2>
     <p>All site tools run locally in your browser or within the calling agent's own runtime. Peer delegation is declared across four agents: <code>purge_html</code>, <code>constraint_auditor</code>, <code>peer_synthesizer</code>, and <code>logistiq_coordinator</code>. Data classified as <code>sly_data</code> (raw HTML payloads, parsed Logistiq order text, buyer fields, <code>localStorage</code> batches, pinned landmarks, and peer manifest SHA-256 hashes) remains strictly client-side.</p>
+    <p>Outbound peer interop with <strong>Agent Atlas</strong> (<a href="https://agent-atlas-phi.vercel.app" target="_blank" rel="noopener noreferrer">https://agent-atlas-phi.vercel.app</a>) requires explicit visitor consent before any outbound call or payload is transmitted.</p>
     <p>Remote LLM inference is strictly opt-in via Bring-Your-Own-Key (BYOK). Nothing is sent to <code>https://api.otari.ai/api/v1</code> unless you supply your own API key and enable remote inference; without a key, workflows execute deterministically in local mode.</p>
 
     <h2>3. Intellectual Property &amp; Output Ownership</h2>
@@ -106,6 +107,17 @@
 
     <h2>7. Contact</h2>
     <p>For legal or platform inquiries, contact <a href="mailto:arqiteque.build@gmail.com">arqiteque.build@gmail.com</a>.</p>
+
+    <footer style="margin-top:48px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.08); color:#52525b; font-size:13px;">© <span id="copyright-years">2026</span> ARQITEQUE</footer>
   </div>
+  <script>
+    (function () {
+      var el = document.getElementById('copyright-years');
+      if (el) {
+        var y = new Date().getFullYear();
+        el.textContent = y > 2026 ? '2026-' + y : '2026';
+      }
+    })();
+  </script>
 </body>
 </html>
